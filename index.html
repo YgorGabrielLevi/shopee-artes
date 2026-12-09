@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Os Levis | Achadinhos para casa</title>
+<meta name="description" content="Enxoval de casa, decoração, vida e lar: os achadinhos da Shopee que mostramos no Instagram.">
+<style>
+  :root{
+    --bg:#f7f1ea; --card:#fffdf9; --ink:#2f2a26; --muted:#7a6f66;
+    --accent:#c0704a; --accent-ink:#fff; --line:#eadfd3;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;line-height:1.45}
+  main{max-width:520px;margin:0 auto;padding:32px 18px 48px}
+  header{text-align:center;margin-bottom:24px}
+  .logo{width:84px;height:84px;border-radius:50%;margin:0 auto 12px;
+    background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;
+    font:700 30px/1 Georgia,serif;letter-spacing:.5px}
+  h1{font:700 24px/1.2 Georgia,serif;margin:0 0 4px}
+  .sub{color:var(--muted);margin:0 0 14px;font-size:15px}
+  .ig{display:inline-block;color:var(--accent);text-decoration:none;font-weight:600;font-size:14px}
+  .search{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;
+    background:var(--card);font-size:15px;margin:6px 0 18px;color:var(--ink)}
+  .list{display:grid;gap:12px}
+  .item{display:flex;gap:12px;align-items:center;background:var(--card);
+    border:1px solid var(--line);border-radius:16px;padding:10px;text-decoration:none;color:inherit;
+    transition:transform .12s ease, box-shadow .12s ease}
+  .item:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(60,40,20,.08)}
+  .item img{width:76px;height:76px;border-radius:12px;object-fit:cover;background:var(--line);flex:none}
+  .num{font-size:12px;color:var(--muted);font-weight:600}
+  .name{font-weight:600;font-size:15px;margin:2px 0 4px}
+  .price{color:var(--accent);font-weight:700}
+  .go{margin-left:auto;flex:none;background:var(--accent);color:var(--accent-ink);
+    border-radius:999px;padding:8px 12px;font-size:13px;font-weight:700}
+  .empty{text-align:center;color:var(--muted);background:var(--card);border:1px dashed var(--line);
+    border-radius:16px;padding:28px 16px}
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:28px}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="logo" aria-hidden="true">OL</div>
+    <h1>Os Levis</h1>
+    <p class="sub">Enxoval de casa, decoração, vida e lar</p>
+    <a class="ig" href="https://www.instagram.com/apedoslevi/">@apedoslevi</a>
+  </header>
+
+  <input class="search" id="q" type="search" placeholder="Buscar pelo número do post ou nome do produto" aria-label="Buscar produto">
+  <div class="list" id="list"></div>
+
+  <footer>Links de afiliado Shopee: você paga o mesmo e ajuda o perfil 💛</footer>
+</main>
+
+<script>
+/* Produtos: o mais novo primeiro. Cada post novo ganha um item aqui. */
+const PRODUTOS = [
+  // { num: 1, nome: "Nome do produto", preco: "R$ 49,90", foto: "img/001-capa.jpg", link: "https://s.shopee.com.br/..." },
+];
+
+const list = document.getElementById('list');
+const q = document.getElementById('q');
+
+function render(filtro = '') {
+  const f = filtro.trim().toLowerCase();
+  const itens = PRODUTOS.filter(p =>
+    !f || String(p.num).includes(f) || p.nome.toLowerCase().includes(f));
+  if (!PRODUTOS.length) {
+    list.innerHTML = '<div class="empty">Os primeiros achadinhos chegam em breve ✨<br>Fique de olho no Instagram!</div>';
+    return;
+  }
+  if (!itens.length) {
+    list.innerHTML = '<div class="empty">Nenhum produto encontrado.</div>';
+    return;
+  }
+  list.innerHTML = '';
+  for (const p of itens) {
+    const a = document.createElement('a');
+    a.className = 'item';
+    a.href = p.link;
+    a.target = '_blank';
+    a.rel = 'noopener sponsored';
+    a.innerHTML = `
+      <img src="${p.foto}" alt="" loading="lazy">
+      <div>
+        <div class="num">Post #${p.num}</div>
+        <div class="name"></div>
+        <div class="price"></div>
+      </div>
+      <span class="go">Ver na Shopee</span>`;
+    a.querySelector('.name').textContent = p.nome;
+    a.querySelector('.price').textContent = p.preco || '';
+    list.appendChild(a);
+  }
+}
+q.addEventListener('input', e => render(e.target.value));
+render();
+</script>
+</body>
+</html>
